@@ -1,0 +1,6 @@
+{
+  "name": "MediCare360",
+  "description": "Centralized smart healthcare platform bringing together women's healthcare, rural care access, pharmacy management, elderly care, Medical AI assistance, laboratory report OCR scanning, and symptom tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

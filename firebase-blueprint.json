@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal healthcare profile and accessibility preferences owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ageGroup": { "type": "string", "enum": ["18-29", "30-44", "45-59", "60+", "prefer_not_to_say"] },
+        "bloodGroup": { "type": "string", "enum": ["", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "allergies": { "type": "string", "maxLength": 500 },
+        "emergencyName": { "type": "string", "maxLength": 100 },
+        "emergencyPhone": { "type": "string", "maxLength": 30 },
+        "textScale": { "type": "string", "enum": ["standard", "large"] },
+        "lowBandwidthMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "textScale", "lowBandwidthMode", "createdAt", "updatedAt"]
+    },
+    "CycleEntry": {
+      "title": "CycleEntry",
+      "description": "Menstrual cycle tracking entry under Women's Healthcare.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "flow": { "type": "string", "enum": ["light", "medium", "heavy", "spotting"] },
+        "mood": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "startDate", "flow", "createdAt", "updatedAt"]
+    },
+    "MedicineItem": {
+      "title": "MedicineItem",
+      "description": "User-entered medication schedule and refill reminder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dosage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "schedule": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "timeSlot": { "type": "string", "enum": ["morning", "afternoon", "evening", "bedtime", "as_needed"] },
+        "prescribedBy": { "type": "string", "maxLength": 120 },
+        "refillDate": { "type": "string", "maxLength": 10 },
+        "lastTakenDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "dosage", "schedule", "timeSlot", "active", "createdAt", "updatedAt"]
+    },
+    "PrescriptionRecord": {
+      "title": "PrescriptionRecord",
+      "description": "Uploaded prescription metadata and reviewed extracted text.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "clinicName": { "type": "string", "maxLength": 140 },
+        "issuedDate": { "type": "string", "maxLength": 10 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "extractedSummary": { "type": "string", "maxLength": 2000 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "createdAt", "updatedAt"]
+    },
+    "AppointmentItem": {
+      "title": "AppointmentItem",
+      "description": "Doctor appointment reminder entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "facilityName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "doctorName", "facilityName", "date", "status", "createdAt", "updatedAt"]
+    },
+    "ContactItem": {
+      "title": "ContactItem",
+      "description": "Emergency, family caregiver, or personal physician contact.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "category": { "type": "string", "enum": ["emergency", "caregiver", "doctor"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "category", "createdAt", "updatedAt"]
+    },
+    "WellnessCheckin": {
+      "title": "WellnessCheckin",
+      "description": "Daily wellness check-in record for elderly care and personal tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mood": { "type": "string", "enum": ["good", "okay", "tired", "unwell"] },
+        "energyLevel": { "type": "integer" },
+        "hydrated": { "type": "boolean" },
+        "mealsTaken": { "type": "boolean" },
+        "bloodPressure": { "type": "string", "maxLength": 30 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "mood", "energyLevel", "hydrated", "mealsTaken", "createdAt", "updatedAt"]
+    },
+    "LabReport": {
+      "title": "LabReport",
+      "description": "Structured laboratory report OCR analysis without storing raw binary blobs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "labName": { "type": "string", "maxLength": 140 },
+        "reportDate": { "type": "string", "maxLength": 20 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 2500 },
+        "rawTextExcerpt": { "type": "string", "maxLength": 4000 },
+        "tests": { "type": "array", "description": "Up to 60 extracted laboratory test measurements." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reportTitle", "summary", "tests", "createdAt", "updatedAt"]
+    },
+    "SymptomLog": {
+      "title": "SymptomLog",
+      "description": "Daily symptom tracking entry with duration, severity, and optional AI education note.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "symptoms": { "type": "array", "description": "Up to 15 selected symptom labels." },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "severity": { "type": "integer" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "observations": { "type": "string", "maxLength": 600 },
+        "guidanceSummary": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "symptoms", "duration", "severity", "date", "createdAt", "updatedAt"]
+    },
+    "SavedFacility": {
+      "title": "SavedFacility",
+      "description": "User-saved hospital, rural clinic, or pharmacy contact entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "facilityType": { "type": "string", "enum": ["hospital", "clinic", "pharmacy"] },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "hours": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "facilityType", "createdAt", "updatedAt"]
+    },
+    "PrivateHealthNote": {
+      "title": "PrivateHealthNote",
+      "description": "Private personal health note used in Women's Healthcare and general health records.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["womens_health", "general"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "body", "date", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Single-user profile and accessibility settings document (id: main)."
+    },
+    "/users/{uid}/cycles/{cycleId}": {
+      "schema": { "$ref": "#/entities/CycleEntry" },
+      "description": "User's private menstrual cycle entries."
+    },
+    "/users/{uid}/medicines/{medicineId}": {
+      "schema": { "$ref": "#/entities/MedicineItem" },
+      "description": "User's medication schedules and refill reminders."
+    },
+    "/users/{uid}/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/PrescriptionRecord" },
+      "description": "User's saved prescription metadata and reviewed text."
+    },
+    "/users/{uid}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/AppointmentItem" },
+      "description": "User's upcoming and past doctor appointments."
+    },
+    "/users/{uid}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactItem" },
+      "description": "User's emergency, caregiver, and physician contacts."
+    },
+    "/users/{uid}/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/WellnessCheckin" },
+      "description": "Daily wellness check-in records."
+    },
+    "/users/{uid}/labReports/{reportId}": {
+      "schema": { "$ref": "#/entities/LabReport" },
+      "description": "Structured OCR laboratory report analyses."
+    },
+    "/users/{uid}/symptoms/{symptomId}": {
+      "schema": { "$ref": "#/entities/SymptomLog" },
+      "description": "Daily symptom logs and severity tracking records."
+    },
+    "/users/{uid}/savedFacilities/{facilityId}": {
+      "schema": { "$ref": "#/entities/SavedFacility" },
+      "description": "User-saved rural clinics, hospitals, and pharmacies."
+    },
+    "/users/{uid}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/PrivateHealthNote" },
+      "description": "Private personal health notes."
+    }
+  }
+}
